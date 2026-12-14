@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin – Asistent AI: Comparator credite</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container-fluid">
+        <span class="navbar-brand">
+          Asistent AI: Comparator credite
+          <small class="text-white-50 fs-6 ms-2">Administrare</small>
+        </span>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary btn-sm" href="/">Deschide site-ul</a>
+          <button id="logout" class="btn btn-outline-light btn-sm">Iesire</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid py-3">
+      <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-context" data-tab="context">Context general</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cunostinte" data-tab="cunostinte">Intrebari, raspunsuri & conditii</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-oferte" data-tab="oferte">Oferte credit</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-clienti" data-tab="clienti">Clienti</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-emailuri" data-tab="emailuri">Emailuri</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-conversatii" data-tab="conversatii">Conversatii</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-mcp" data-tab="mcp">MCP & Prompt</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Context general -->
+        <div class="tab-pane fade show active" id="tab-context">
+          <h5>Context general al chatbot-ului</h5>
+          <p class="text-body-secondary">Aceste texte intra in promptul de sistem al agentului. Mesajul de bun venit apare la deschiderea chat-ului.</p>
+          <div class="card col-lg-8"><div class="card-body"><form id="form-setari"></form></div></div>
+        </div>
+
+        <!-- Cunostinte -->
+        <div class="tab-pane fade" id="tab-cunostinte">
+          <h5>Intrebari, raspunsuri potentiale & conditii</h5>
+          <p class="text-body-secondary">
+            <span class="badge text-bg-info">faq</span> intrebare frecventa + raspuns recomandat ·
+            <span class="badge text-bg-warning">regula</span> DACA conditie ATUNCI actiune/raspuns ·
+            <span class="badge text-bg-success">intrebare</span> intrebare pe care agentul o pune clientului (optional doar cand e indeplinita o conditie)
+          </p>
+          <div class="row g-3">
+            <div class="col-xl-8">
+              <div class="d-flex gap-2 mb-2">
+                <select id="filtru-tip" class="form-select form-select-sm w-auto">
+                  <option value="">Toate tipurile</option>
+                  <option value="faq">FAQ</option>
+                  <option value="regula">Reguli</option>
+                  <option value="intrebare">Intrebari</option>
+                </select>
+                <input id="filtru-text" class="form-control form-control-sm w-auto" placeholder="Cauta…" />
+              </div>
+              <div class="card"><div class="table-responsive overflow-auto" style="max-height: 70vh"><table id="tabel-cunostinte" class="table table-hover table-sm align-middle mb-0"></table></div></div>
+            </div>
+            <div class="col-xl-4"><div class="card"><div class="card-body"><form id="form-cunostinte"></form></div></div></div>
+          </div>
+        </div>
+
+        <!-- Oferte -->
+        <div class="tab-pane fade" id="tab-oferte">
+          <h5>Oferte de credit (folosite de MCP-ul comparator)</h5>
+          <div class="row g-3">
+            <div class="col-xl-8">
+              <div class="card"><div class="table-responsive overflow-auto" style="max-height: 75vh"><table id="tabel-oferte" class="table table-hover table-sm align-middle mb-0"></table></div></div>
+            </div>
+            <div class="col-xl-4"><div class="card"><div class="card-body"><form id="form-oferte"></form></div></div></div>
+          </div>
+        </div>
+
+        <!-- Clienti -->
+        <div class="tab-pane fade" id="tab-clienti">
+          <h5>Clienti inregistrati de agent</h5>
+          <div class="card"><div class="table-responsive"><table id="tabel-clienti" class="table table-hover table-sm align-middle mb-0"></table></div></div>
+        </div>
+
+        <!-- Emailuri -->
+        <div class="tab-pane fade" id="tab-emailuri">
+          <h5>Emailuri trimise de agent</h5>
+          <p class="text-body-secondary">Status "simulat" = SMTP nu e configurat; emailul a fost doar salvat aici.</p>
+          <div class="card"><div class="table-responsive"><table id="tabel-emailuri" class="table table-sm align-middle mb-0"></table></div></div>
+        </div>
+
+        <!-- Conversatii -->
+        <div class="tab-pane fade" id="tab-conversatii">
+          <h5>Conversatii</h5>
+          <div class="row g-3">
+            <div class="col-lg-5">
+              <div class="card"><div class="table-responsive"><table id="tabel-conversatii" class="table table-hover table-sm align-middle mb-0"></table></div></div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card"><div id="detalii-conversatie" class="card-body overflow-auto" style="max-height: 75vh"><p class="text-body-secondary mb-0">Alege o conversatie.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MCP & Prompt -->
+        <div class="tab-pane fade" id="tab-mcp">
+          <h5>Tool-uri MCP disponibile agentului</h5>
+          <p class="text-body-secondary">Fiecare server MCP este expus si prin HTTP (Streamable HTTP) la <code>/mcp/&lt;server&gt;</code>.</p>
+          <div class="card mb-4"><div class="table-responsive"><table id="tabel-mcp" class="table table-sm align-middle mb-0"></table></div></div>
+          <h5>Promptul de sistem generat</h5>
+          <p class="text-body-secondary">Rezultatul final trimis modelului, construit din contextul, regulile si intrebarile de mai sus.</p>
+          <div class="card"><pre id="prompt" class="card-body small mb-0 overflow-auto" style="max-height: 60vh; white-space: pre-wrap"></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificari -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="toast" class="toast align-items-center border-0" role="status">
+        <div class="d-flex">
+          <div class="toast-body"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

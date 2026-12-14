@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparator credite</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/vendor/n8n-chat/style.css" />
+    <style>
+      /* Culorile chat-ului n8n preluate din tema Bootstrap; antetul n8n e ascuns (modalul are antetul lui). */
+      :root {
+        --chat--color--primary: var(--bs-primary);
+        --chat--color--secondary: var(--bs-primary);
+        --chat--message--user--background: var(--bs-primary);
+        --chat--message--user--color: #fff;
+        --chat--font-family: var(--bs-body-font-family);
+      }
+      #n8n-chat .chat-header { display: none; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand bg-body border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="/">Comparator credite</a>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#cum-functioneaza">Cum functioneaza</a></li>
+          <li class="nav-item"><a class="nav-link" href="#credite">Credite</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="bg-primary-subtle py-5">
+      <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold">Gaseste creditul potrivit, in cateva minute</h1>
+        <p class="lead col-lg-7 mx-auto">
+          Comparam ofertele bancilor partenere dupa costul total, iti calculam rata si verificam daca esti eligibil.
+        </p>
+        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#chat-modal">Vorbeste cu un consultant virtual</button>
+      </div>
+    </header>
+
+    <section id="cum-functioneaza" class="container py-5">
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <h5>1. Spune-ne ce cauti</h5>
+          <p class="text-body-secondary">Tipul creditului, suma si perioada dorita.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>2. Compari ofertele</h5>
+          <p class="text-body-secondary">Rata lunara, DAE si costul total pentru fiecare banca.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>3. Te contactam</h5>
+          <p class="text-body-secondary">Un consultant te ajuta gratuit pana la semnarea contractului.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="credite" class="bg-body-tertiary py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h5 class="card-title">Nevoi personale</h5><p class="card-text text-body-secondary">Fara garantii, pentru orice scop.</p></div></div></div>
+          <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h5 class="card-title">Ipotecar</h5><p class="card-text text-body-secondary">Pentru locuinta ta, pe pana la 30 de ani.</p></div></div></div>
+          <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h5 class="card-title">Auto</h5><p class="card-text text-body-secondary">Masini noi sau rulate, cu avans mic.</p></div></div></div>
+          <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h5 class="card-title">Refinantare</h5><p class="card-text text-body-secondary">Uneste creditele si platesti mai putin.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container py-4 text-center text-body-secondary small">
+      Demo academic · ofertele si bancile sunt fictive
+    </footer>
+
+    <!-- Buton fix pentru chat -->
+    <button class="btn btn-primary rounded-pill shadow position-fixed bottom-0 end-0 m-4 px-4 py-2" data-bs-toggle="modal" data-bs-target="#chat-modal">
+      Consultanta online
+    </button>
+
+    <!-- Modalul cu chat-ul n8n -->
+    <div class="modal fade" id="chat-modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content overflow-hidden">
+          <div class="modal-header">
+            <h5 class="modal-title" id="chat-titlu">Asistent credite</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-0" style="height: 70vh">
+            <div id="n8n-chat" class="h-100"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { createChat } from "/vendor/n8n-chat/chat.bundle.es.js";
+
+      const cfg = await fetch("/api/config").then((r) => r.json());
+      document.getElementById("chat-titlu").textContent = `${cfg.numeAsistent} – asistent credite`;
+
+      // Chat-ul se creeaza la prima deschidere a modalului.
+      let creat = false;
+      document.getElementById("chat-modal").addEventListener("shown.bs.modal", () => {
+        if (creat) return;
+        creat = true;
+        createChat({
+          // Interfata n8n chat vorbeste cu serverul nostru, care respecta protocolul webhook-ului n8n.
+          webhookUrl: "/api/chat",
+          webhookConfig: { method: "POST", headers: {} },
+          target: "#n8n-chat",
+          mode: "fullscreen",
+          loadPreviousSession: true,
+          showWelcomeScreen: false,
+          // Widget-ul cauta textele in i18n[defaultLanguage]; acestea sunt toate cheile pe care le foloseste.
+          defaultLanguage: "ro",
+          initialMessages: [cfg.mesajBunVenit],
+          i18n: {
+            ro: {
+              title: cfg.numeAsistent,
+              subtitle: cfg.companie,
+              footer: "",
+              getStarted: "Conversatie noua",
+              inputPlaceholder: "Scrie intrebarea ta…",
+              closeButtonTooltip: "Inchide chat-ul",
+              repostButton: "Retrimite mesajul",
+              reuseButton: "Refoloseste mesajul",
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

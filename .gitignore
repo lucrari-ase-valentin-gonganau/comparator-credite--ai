@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+*.log
+# Secrete
+.env
+# Script de deploy pe VPS-ul personal (ramane local)
+build.sh
+# Fisiere pentru Claude Code (raman locale, nu se publica odata cu proiectul)
+CLAUDE.md
+.claude/

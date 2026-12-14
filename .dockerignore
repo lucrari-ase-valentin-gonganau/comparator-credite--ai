@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+.env
+.git
+.github
+.claude
+CLAUDE.md
+docs
+*.log

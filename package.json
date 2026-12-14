@@ -1,0 +1,36 @@
+{
+  "name": "asistent-ai-comparator-credite",
+  "description": "Asistent AI: Comparator credite - chatbot (n8n chat UI) + Express + OpenAI + MCP + SQLite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@n8n/chat": "^2.5.6",
+    "bootstrap": "^5.3.9",
+    "express": "^5",
+    "nodemailer": "^10.6.7",
+    "openai": "^7.72.0",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

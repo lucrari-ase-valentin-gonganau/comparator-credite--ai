@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: comparator-credite
+    restart: unless-stopped
+    # Toate setarile (OpenAI, SMTP etc.) se iau din .env.
+    env_file: .env
+    environment:
+      PORT: 3000
+      DB_PATH: /app/data/app.db
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - app-data:/app/data
+    depends_on:
+      - mailpit
+
+  # Server SMTP de test cu interfata web; nu trimite emailuri reale.
+  # Se foloseste daca in .env pui SMTP_HOST=mailpit si SMTP_PORT=1025.
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: comparator-credite-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025" # interfata web
+      - "1025:1025" # SMTP (pentru yarn dev: SMTP_HOST=localhost)
+
+volumes:
+  app-data:

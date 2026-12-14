@@ -1,0 +1,25 @@
+# Productie pe personal-vps: imaginea e construita local si incarcata de build.sh.
+# Caddy (din reteaua apps-network) face reverse_proxy la comparator-credite--ai:3000.
+name: comparator-credite
+
+services:
+  app:
+    image: comparator-credite--ai:latest
+    container_name: comparator-credite--ai
+    restart: unless-stopped
+    # .env este citit pe calculatorul local de docker compose; nu se copiaza pe VPS.
+    env_file: .env
+    environment:
+      PORT: 3000
+      DB_PATH: /app/data/app.db
+    volumes:
+      - app-data:/app/data
+    networks:
+      - apps-network
+
+volumes:
+  app-data:
+
+networks:
+  apps-network:
+    external: true

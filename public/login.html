@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autentificare – Comparator credite</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+  </head>
+  <body class="bg-body-tertiary d-flex align-items-center min-vh-100">
+    <main class="container">
+      <div class="card shadow-sm mx-auto" style="max-width: 360px">
+        <div class="card-body p-4">
+          <h1 class="h5 mb-1">Administrare</h1>
+          <p class="text-body-secondary small">Comparator credite</p>
+          <form id="form-login" novalidate>
+            <label for="parola" class="form-label">Parola (6 cifre)</label>
+            <input
+              id="parola"
+              class="form-control form-control-lg text-center mb-2"
+              type="password"
+              inputmode="numeric"
+              autocomplete="current-password"
+              pattern="\d{6}"
+              maxlength="6"
+              required
+              autofocus
+            />
+            <div id="eroare" class="text-danger small mb-2"></div>
+            <button class="btn btn-primary w-100" type="submit">Intra</button>
+          </form>
+          <a href="/" class="d-block text-center small mt-3">← Inapoi la site</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById("form-login").onsubmit = async (e) => {
+        e.preventDefault();
+        const eroare = document.getElementById("eroare");
+        eroare.textContent = "";
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ parola: document.getElementById("parola").value }),
+        });
+        if (res.ok) return location.reload();
+        eroare.textContent = (await res.json()).eroare ?? "Eroare la autentificare.";
+      };
+    </script>
+  </body>
+</html>
