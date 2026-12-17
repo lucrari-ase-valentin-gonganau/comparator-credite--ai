@@ -58,6 +58,17 @@ yarn install
 yarn dev                  # http://localhost:3000  si  http://localhost:3000/admin
 ```
 
+Fara cheie OpenAI se poate testa cu [Ollama](https://ollama.com) local (orice model cu suport "tools"):
+
+```bash
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_MODEL=qwen3.8:27b-mlx
+OPENAI_REASONING_EFFORT=none
+AGENT_TIMEOUT_MS=120000
+```
+
+In Docker, adresa devine `http://host.docker.internal:11434/v1`.
+
 Baza de date se creeaza automat in `data/app.db`, cu date demo (oferte fictive + 36 de intrebari/reguli).
 Pentru a reporni de la zero, sterge folderul `data/`.
 

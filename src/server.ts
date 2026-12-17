@@ -48,6 +48,7 @@ app.get("/health", (_req, res) => res.json({ ok: true }));
 app.listen(config.port, () => {
   console.log(`Asistent AI: Comparator credite -> http://localhost:${config.port}`);
   console.log(`Admin -> http://localhost:${config.port}/admin`);
+  console.log(`AI -> ${config.openai.baseURL ?? "OpenAI"} | model ${config.openai.model}`);
   if (!config.openai.apiKey) console.warn("ATENTIE: OPENAI_API_KEY lipseste, chat-ul nu va raspunde.");
   void verificaSmtp();
 });

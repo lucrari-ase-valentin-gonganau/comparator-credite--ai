@@ -112,6 +112,11 @@ async function bucla(messages: Message[]): Promise<string> {
       messages,
       tools,
       tool_choice: ultimulPas ? "none" : "auto",
+      // Trimise doar daca sunt setate in .env.
+      ...(config.openai.temperature !== undefined && { temperature: config.openai.temperature }),
+      ...(config.openai.reasoningEffort && {
+        reasoning_effort: config.openai.reasoningEffort as OpenAi.ReasoningEffort,
+      }),
     });
 
     const msg = completion.choices[0]?.message;

@@ -17,9 +17,15 @@ export const config = {
   // Parola (PIN) pentru /admin.
   adminPassword: env("ADMIN_PASSWORD", "123456"),
 
+  // Orice API compatibil OpenAI: OpenAI (implicit) sau Ollama local (OPENAI_BASE_URL=http://localhost:11434/v1).
   openai: {
-    apiKey: env("OPENAI_API_KEY"),
+    baseURL: env("OPENAI_BASE_URL") || undefined,
+    // Ollama nu verifica cheia, dar clientul OpenAI cere una: fara cheie se trimite "ollama".
+    apiKey: env("OPENAI_API_KEY", env("OPENAI_BASE_URL") ? "ollama" : ""),
     model: env("OPENAI_MODEL", "gpt-4o-mini"),
+    // Optionale: goale = valoarea implicita a modelului (unele modele OpenAI nu le accepta).
+    temperature: env("OPENAI_TEMPERATURE") ? Number(env("OPENAI_TEMPERATURE")) : undefined,
+    reasoningEffort: env("OPENAI_REASONING_EFFORT") || undefined,
   },
 
   // Limite care impiedica agentul sa se blocheze sau sa cicleze la infinit.
